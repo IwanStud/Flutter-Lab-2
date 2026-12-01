@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+// Reusable search box for finding food products
 class SearchBox extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
@@ -12,6 +13,7 @@ class SearchBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      // Update the search whenever the user types
       onChanged: onChanged,
       decoration: InputDecoration(
         hintText: 'Search Malaysian favourites...',

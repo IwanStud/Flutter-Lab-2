@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+// Display food categories with their images
 class FoodCategory extends StatelessWidget {
   final String title;
   final String image;
@@ -18,9 +19,11 @@ class FoodCategory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      // Change the selected category when tapped
       onTap: onTap,
       child: Column(
         children: [
+          // Display the category image
           Container(
             width: 65,
             height: 65,
@@ -45,7 +48,10 @@ class FoodCategory extends StatelessWidget {
               ),
             ),
           ),
+
           const SizedBox(height: 6),
+
+          // Display the category name
           Text(
             title,
             style: TextStyle(

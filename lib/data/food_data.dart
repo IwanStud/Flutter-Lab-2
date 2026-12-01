@@ -1,6 +1,7 @@
 
 import '../models/food_model.dart';
 
+// Store all food products using a List of Maps
 const List<Map<String, dynamic>> foodData = [
   {
     'id': 'ayam-gepuk',
@@ -61,7 +62,7 @@ const List<Map<String, dynamic>> foodData = [
     'name': 'Maggi Celup',
     'category': 'Noodles',
     'price': 8.50,
-    'image': 'assets/foods/magiccelup.jpg',
+    'image': 'assets/foods/maggicelup.jpg',
     'description': 'Local-style noodles served hot with savoury broth.',
     'isPopular': false,
   },
@@ -94,9 +95,11 @@ const List<Map<String, dynamic>> foodData = [
   },
 ];
 
+// Convert the Map data into a list of FoodItem objects
 final List<FoodItem> foodItems =
 foodData.map((item) => FoodItem.fromMap(item)).toList();
 
+// List of available food categories
 const List<String> foodCategories = [
   'All',
   'Rice',

@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'data/cart_controller.dart';
 import 'screens/main_navigation.dart';
 
+// Main function to start the application
 void main() {
   runApp(const MakanLahApp());
 }
 
+// Main application widget
 class MakanLahApp extends StatefulWidget {
   const MakanLahApp({super.key});
 
@@ -15,6 +17,7 @@ class MakanLahApp extends StatefulWidget {
 }
 
 class _MakanLahAppState extends State<MakanLahApp> {
+  // Create one cart controller for the whole application
   final CartController cartController = CartController();
 
   @override
@@ -28,6 +31,8 @@ class _MakanLahAppState extends State<MakanLahApp> {
     return MaterialApp(
       title: 'MakanLah',
       debugShowCheckedModeBanner: false,
+
+      // Set the theme and colours of the application
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFFFF9F2),
@@ -37,6 +42,8 @@ class _MakanLahAppState extends State<MakanLahApp> {
           secondary: const Color(0xFFFFC107),
         ),
       ),
+
+      // Open the main navigation screen
       home: MainNavigation(
         cartController: cartController,
       ),

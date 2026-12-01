@@ -7,6 +7,7 @@ import '../models/food_model.dart';
 import '../widgets/food_card.dart';
 import 'food_detail_screen.dart';
 
+// Display the complete food and beverage menu
 class MenuScreen extends StatefulWidget {
   final CartController cartController;
 
@@ -20,9 +21,11 @@ class MenuScreen extends StatefulWidget {
 }
 
 class _MenuScreenState extends State<MenuScreen> {
+  // Store the selected category and search text
   String selectedCategory = 'All';
   String searchText = '';
 
+  // Filter products based on the selected category and search
   List<FoodItem> get filteredFoods {
     return foodItems.where((food) {
       final categoryMatch = selectedCategory == 'All' ||
@@ -35,6 +38,7 @@ class _MenuScreenState extends State<MenuScreen> {
     }).toList();
   }
 
+  // Open the selected food details
   void openFood(FoodItem food) {
     Navigator.push(
       context,
@@ -58,6 +62,7 @@ class _MenuScreenState extends State<MenuScreen> {
       ),
       body: Column(
         children: [
+          // Search field for food and beverages
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
@@ -79,6 +84,7 @@ class _MenuScreenState extends State<MenuScreen> {
             ),
           ),
 
+          // Display category filters using ChoiceChip
           SizedBox(
             height: 48,
             child: ListView(
@@ -103,6 +109,7 @@ class _MenuScreenState extends State<MenuScreen> {
 
           const SizedBox(height: 8),
 
+          // Display matching products in a grid
           Expanded(
             child: filteredFoods.isEmpty
                 ? const Center(
@@ -118,12 +125,18 @@ class _MenuScreenState extends State<MenuScreen> {
                 crossAxisSpacing: 14,
                 childAspectRatio: 0.76,
               ),
+
+              // Build each food card using the selected data
               itemBuilder: (context, index) {
                 final food = filteredFoods[index];
 
                 return FoodCard(
                   food: food,
+
+                  // Open the selected product
                   onTap: () => openFood(food),
+
+                  // Add the product to the shopping cart
                   onAdd: () {
                     widget.cartController.addItem(food);
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../data/cart_controller.dart';
 
+// Display the final order summary
 class OrderScreen extends StatelessWidget {
   final CartController cartController;
 
@@ -13,6 +14,7 @@ class OrderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Listen for changes to the cart
     return AnimatedBuilder(
       animation: cartController,
       builder: (context, child) {
@@ -22,12 +24,15 @@ class OrderScreen extends StatelessWidget {
           appBar: AppBar(
             title: const Text('Order Summary'),
           ),
+
+          // Check whether there are products to display
           body: items.isEmpty
               ? const Center(
             child: Text('There are no items in your order.'),
           )
               : Column(
             children: [
+              // Display the selected products and quantities
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.all(18),
@@ -42,6 +47,7 @@ class OrderScreen extends StatelessWidget {
 
                     const SizedBox(height: 16),
 
+                    // Calculate the total price for each product
                     ...items.map((entry) {
                       final food = entry.key;
                       final quantity = entry.value;
@@ -59,6 +65,7 @@ class OrderScreen extends StatelessWidget {
 
                     const Divider(),
 
+                    // Display the order type
                     const ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text('Order Type'),
@@ -71,6 +78,7 @@ class OrderScreen extends StatelessWidget {
                 ),
               ),
 
+              // Display the final amount and confirmation button
               SafeArea(
                 top: false,
                 child: Container(
@@ -111,9 +119,13 @@ class OrderScreen extends StatelessWidget {
                             const Color(0xFFB71C1C),
                             foregroundColor: Colors.white,
                           ),
+
+                          // Confirm the demonstration order
                           onPressed: () {
+                            // Clear the cart after confirmation
                             cartController.clearCart();
 
+                            // Show an order confirmation message
                             showDialog<void>(
                               context: context,
                               builder: (dialogContext) {
@@ -127,8 +139,10 @@ class OrderScreen extends StatelessWidget {
                                   actions: [
                                     TextButton(
                                       onPressed: () {
-                                        Navigator.of(dialogContext)
-                                            .pop();
+                                        // Close the confirmation message
+                                        Navigator.of(dialogContext).pop();
+
+                                        // Return to the cart screen
                                         Navigator.of(context).pop();
                                       },
                                       child: const Text('Done'),

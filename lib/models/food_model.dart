@@ -1,4 +1,5 @@
 
+// Model class to store food information
 class FoodItem {
   final String id;
   final String name;
@@ -8,6 +9,7 @@ class FoodItem {
   final String description;
   final bool isPopular;
 
+  // Constructor to receive food information
   const FoodItem({
     required this.id,
     required this.name,
@@ -18,6 +20,7 @@ class FoodItem {
     this.isPopular = false,
   });
 
+  // Convert Map data into a FoodItem object
   factory FoodItem.fromMap(Map<String, dynamic> map) {
     return FoodItem(
       id: map['id'],

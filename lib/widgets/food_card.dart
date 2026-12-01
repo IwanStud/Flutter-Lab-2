@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../models/food_model.dart';
 
+// Reusable card to display each food product
 class FoodCard extends StatelessWidget {
   final FoodItem food;
   final VoidCallback onTap;
@@ -17,6 +18,7 @@ class FoodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
+      // Open the food details when the card is tapped
       onTap: onTap,
       borderRadius: BorderRadius.circular(18),
       child: Container(
@@ -35,6 +37,7 @@ class FoodCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Display the food image
             Expanded(
               child: Stack(
                 fit: StackFit.expand,
@@ -49,6 +52,8 @@ class FoodCard extends StatelessWidget {
                       ),
                     ),
                   ),
+
+                  // Show a label for popular food
                   if (food.isPopular)
                     Positioned(
                       top: 8,
@@ -74,6 +79,8 @@ class FoodCard extends StatelessWidget {
                 ],
               ),
             ),
+
+            // Display food name and price
             Padding(
               padding: const EdgeInsets.all(10),
               child: Column(
@@ -100,6 +107,8 @@ class FoodCard extends StatelessWidget {
                           ),
                         ),
                       ),
+
+                      // Button to add food to the cart
                       InkWell(
                         onTap: onAdd,
                         child: const CircleAvatar(

@@ -5,6 +5,7 @@ import '../data/cart_controller.dart';
 import '../models/food_model.dart';
 import 'order_screen.dart';
 
+// Shopping cart screen
 class CartScreen extends StatelessWidget {
   final CartController cartController;
 
@@ -15,6 +16,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Listen for changes in the shopping cart
     return AnimatedBuilder(
       animation: cartController,
       builder: (context, child) {
@@ -24,6 +26,8 @@ class CartScreen extends StatelessWidget {
           appBar: AppBar(
             title: const Text('My Cart'),
           ),
+
+          // Display a message if the cart is empty
           body: items.isEmpty
               ? const Center(
             child: Column(
@@ -48,6 +52,7 @@ class CartScreen extends StatelessWidget {
           )
               : Column(
             children: [
+              // Display all products in the cart
               Expanded(
                 child: ListView.builder(
                   padding: const EdgeInsets.all(16),
@@ -65,6 +70,7 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
 
+              // Display subtotal and checkout button
               Container(
                 padding: const EdgeInsets.all(20),
                 color: Colors.white,
@@ -103,6 +109,8 @@ class CartScreen extends StatelessWidget {
                           const Color(0xFFB71C1C),
                           foregroundColor: Colors.white,
                         ),
+
+                        // Navigate to the order summary screen
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -129,6 +137,7 @@ class CartScreen extends StatelessWidget {
   }
 }
 
+// Reusable widget for each item inside the cart
 class CartItemTile extends StatelessWidget {
   final FoodItem food;
   final int quantity;
@@ -152,6 +161,7 @@ class CartItemTile extends StatelessWidget {
       ),
       child: Row(
         children: [
+          // Display the food image
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.asset(
@@ -164,6 +174,7 @@ class CartItemTile extends StatelessWidget {
 
           const SizedBox(width: 12),
 
+          // Display food name, price and quantity controls
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,6 +187,8 @@ class CartItemTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text('RM ${food.price.toStringAsFixed(2)}'),
+
+                // Buttons to increase or decrease quantity
                 Row(
                   children: [
                     IconButton(
@@ -195,6 +208,7 @@ class CartItemTile extends StatelessWidget {
             ),
           ),
 
+          // Remove the product from the cart
           IconButton(
             onPressed: () => cartController.removeItem(food),
             icon: const Icon(
