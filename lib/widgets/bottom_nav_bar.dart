@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-// Bottom navigation bar for moving between main screens
+// Bottom navigation bar for the application
 class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -17,24 +17,27 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
-      // Highlight the currently selected page
+      // Highlight the selected screen
       selectedIndex: currentIndex,
 
-      // Change page when a navigation item is tapped
+      // Change screen when a button is tapped
       onDestinationSelected: onTap,
 
       destinations: [
+        // Home button
         const NavigationDestination(
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home),
           label: 'Home',
         ),
+
+        // Menu button
         const NavigationDestination(
           icon: Icon(Icons.restaurant_menu),
           label: 'Menu',
         ),
 
-        // Show the number of items in the cart
+        // Cart button with item counter
         NavigationDestination(
           icon: Badge(
             isLabelVisible: cartCount > 0,
@@ -47,6 +50,13 @@ class AppBottomNavBar extends StatelessWidget {
             child: const Icon(Icons.shopping_bag),
           ),
           label: 'Cart',
+        ),
+
+        // Membership button
+        const NavigationDestination(
+          icon: Icon(Icons.card_membership_outlined),
+          selectedIcon: Icon(Icons.card_membership),
+          label: 'Membership',
         ),
       ],
     );

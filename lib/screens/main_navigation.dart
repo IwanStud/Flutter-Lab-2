@@ -6,8 +6,9 @@ import '../widgets/bottom_nav_bar.dart';
 import 'home_screen.dart';
 import 'menu_screen.dart';
 import 'cart_screen.dart';
+import 'membership_screen.dart';
 
-// Manage navigation between the main application screens
+// Manage navigation between application screens
 class MainNavigation extends StatefulWidget {
   final CartController cartController;
 
@@ -21,36 +22,50 @@ class MainNavigation extends StatefulWidget {
 }
 
 class _MainNavigationState extends State<MainNavigation> {
-  // Store the index of the selected navigation page
+
+  // Store the selected navigation index
   int selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-    // List of pages displayed in the bottom navigation
+
+    // List of all application screens
     final pages = [
       HomeScreen(
         cartController: widget.cartController,
         onBrowseMenu: () => setState(() => selectedIndex = 1),
       ),
-      MenuScreen(cartController: widget.cartController),
-      CartScreen(cartController: widget.cartController),
+
+      MenuScreen(
+        cartController: widget.cartController,
+      ),
+
+      CartScreen(
+        cartController: widget.cartController,
+      ),
+
+      // New membership screen
+      const MembershipScreen(),
     ];
 
-    // Rebuild the interface when the cart changes
+    // Update the interface when cart information changes
     return AnimatedBuilder(
       animation: widget.cartController,
       builder: (context, child) {
         return Scaffold(
-          // Keep pages alive when switching between tabs
+
+          // Display the selected screen
           body: IndexedStack(
             index: selectedIndex,
             children: pages,
           ),
 
-          // Display the bottom navigation bar
+          // Display all four navigation buttons
           bottomNavigationBar: AppBottomNavBar(
             currentIndex: selectedIndex,
             cartCount: widget.cartController.totalItems,
+
+            // Change to the selected screen
             onTap: (index) {
               setState(() {
                 selectedIndex = index;
