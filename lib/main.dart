@@ -1,10 +1,20 @@
-
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'data/cart_controller.dart';
 import 'screens/main_navigation.dart';
 
 // Main function to start the application
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    final app = await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    debugPrint('FIREBASE CONNECTED! Project ID: ${app.options.projectId}');
+  } catch (e) {
+    debugPrint('FIREBASE CONNECTION FAILED: $e');
+  }
   runApp(const MakanLahApp());
 }
 
